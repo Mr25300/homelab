@@ -1,9 +1,9 @@
-name: caddy
+name: caddy-int
 
 services:
   caddy:
     build: .
-    container_name: caddy
+    container_name: caddy-int
     ports:
       - "80:80"
       - "443:443"

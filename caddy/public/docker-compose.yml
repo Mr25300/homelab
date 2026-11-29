@@ -1,0 +1,35 @@
+name: caddy-pub
+
+services:
+  # "External Services" tunnel on cloudflare (has geoblock and rate limit rules)
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+    networks:
+      - internal
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.11.9
+    container_name: caddy-pub
+    environment:
+      DOMAIN: ${DOMAIN}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - data:/data
+      - config:/config
+    networks:
+      - internal
+      - pub_proxy
+    restart: unless-stopped
+
+volumes:
+  data:
+  config:
+
+networks:
+  internal:
+  pub_proxy:
+    external: true

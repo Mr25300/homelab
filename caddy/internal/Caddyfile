@@ -11,7 +11,7 @@
 }
 
 health.{$DOMAIN} {
-    respond "Caddy Proxy OK" 200
+    respond "Internal Caddy Proxy OK" 200
 }
 
 technitium.{$DOMAIN} {
@@ -23,12 +23,10 @@ vaultwarden.{$DOMAIN} {
 }
 
 searxng.{$DOMAIN} {
-    # import cloudflare
     reverse_proxy searxng:8080
 }
 
 nextcloud.{$DOMAIN} {
-    # import cloudflare
     reverse_proxy nextcloud:80
 }
 
@@ -37,7 +35,6 @@ nextcloud-collabora.{$DOMAIN} {
 }
 
 immich.{$DOMAIN} {
-    # import cloudflare
     reverse_proxy immich:2283
 }
 
@@ -46,17 +43,14 @@ paperless.{$DOMAIN} {
 }
 
 jellyfin.{$DOMAIN} {
-    # import cloudflare
     reverse_proxy jellyfin:8096
 }
 
 seerr.{$DOMAIN} {
-    # import cloudflare
     reverse_proxy seerr:5055
 }
 
 calibre.{$DOMAIN} {
-    # import cloudflare
     reverse_proxy calibre-web:8083
 }
 
@@ -66,27 +60,22 @@ audiobookshelf.{$DOMAIN} {
 }
 
 openwebui.{$DOMAIN} {
-    # import cloudflare
     reverse_proxy openwebui:8080
 }
 
 qbittorrent.{$DOMAIN} {
-    # import cloudflare
     reverse_proxy gluetun:8080
 }
 
 radarr.{$DOMAIN} {
-    # import cloudflare
     reverse_proxy radarr:7878
 }
 
 sonarr.{$DOMAIN} {
-    # import cloudflare
     reverse_proxy sonarr:8989
 }
 
 lidarr.{$DOMAIN} {
-    # import cloudflare
     reverse_proxy lidarr:8686
 }
 
@@ -95,7 +84,6 @@ chaptarr.{$DOMAIN} {
 }
 
 prowlarr.{$DOMAIN} {
-    # import cloudflare
     reverse_proxy prowlarr:9696
 }
 

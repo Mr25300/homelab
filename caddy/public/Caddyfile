@@ -1,0 +1,23 @@
+{
+    servers {
+        trusted_proxies static private_ranges
+        # client_ip_headers Cf-Connecting-Ip X-Forwarded-For
+    }
+}
+
+(logging) {
+    log {
+        output stdout
+        format json
+    }
+}
+
+http://health.{$DOMAIN} {
+    import logging
+    respond "Public Caddy Proxy OK" 200
+}
+
+http://photos.{$DOMAIN} {
+    import logging
+    reverse_proxy immich-public-proxy:3000
+}
