@@ -1,0 +1,30 @@
+{
+  "ipp": {
+    "allowDownload": 1,
+    "gallery": {
+      "showTitle": true,
+      "showDescription": true,
+      "singleImage": true,
+      "singleVideo": true,
+      "singleItemAutoOpen": false
+    },
+    "showMetadata": {
+      "description": { "caption": false, "sidebar": true },
+      "exif": {
+        "dateTimeOriginal": true,
+        "timeZone": true,
+	"fileName": true,
+	"dimensions": true,
+	"fileSize": true,
+        "make": true,
+        "model": true,
+        "lensModel": true,
+        "exposureTime": true,
+        "iso": true,
+        "fNumber": true,
+        "focalLength": true
+      },
+      "location": { "city": true, "state": true, "country": true, "gps": true }
+    }
+  }
+}

@@ -14,6 +14,9 @@ services:
       # DB_PASSWORD: in env_file
       # DB_DATABASE_NAME: in env_file
 
+      # DB_HOSTNAME: defaults to "database" (matches service name)
+      # REDIS_HOSTNAME: defaults to "redis" (matches service name)
+
       TZ: America/Toronto
       CPU_CORES: 4
     volumes:
@@ -21,6 +24,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
     networks:
       - internal
+      - proxy
       - gls
     restart: unless-stopped
     depends_on:
@@ -44,7 +48,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: docker.io/valkey/valkey:9@sha256:8e8d64b405ce18f41b8e5ee20aa4687a8ed0022d1298f2ce31cdcf3a76e09411
+    image: docker.io/valkey/valkey:9@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd
     container_name: immich-redis
     networks:
       - internal
@@ -70,10 +74,29 @@ services:
       - internal
     restart: unless-stopped
 
+  public-proxy:
+    image: alangrainger/immich-public-proxy:latest
+    container_name: immich-public-proxy
+    depends_on:
+      - immich
+    environment:
+      PUBLIC_BASE_URL: ${PUBLIC_PROXY_DOMAIN}
+      IMMICH_URL: "http://immich:2283"
+    networks:
+      - proxy
+      - pub_proxy
+    volumes:
+      - ./ipp-config.json:/app/config.json:ro
+    read_only: true
+    restart: unless-stopped
+
 volumes:
   model-cache:
 
 networks:
   internal:
+  proxy:
   gls:
+    external: true
+  pub_proxy:
     external: true
