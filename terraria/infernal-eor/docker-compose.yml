@@ -1,0 +1,19 @@
+services:
+  server: # Port 7777
+    image: passivelemon/terraria-docker:tmodloader-latest
+    container_name: terraria-infernal-eor
+    environment:
+      WORLDNAME: "Infernal EoR Server"
+      MOTD: "Welcome to the server"
+      PASSWORD: ${PASSWORD}
+      AUTOCREATE: 3
+      DIFFICULTY: 3
+      # From copying "Export Pack Instance" result from tModLoader for the modpack into ModPacks folder for server
+      MODPACK: "InfernalEoR" # Modpack name in ModPacks folder
+    ports:
+      - "7777:7777"
+    volumes:
+      - /data/storage/terraria/infernal-eor:/opt/terraria/config
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
