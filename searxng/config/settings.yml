@@ -43,7 +43,7 @@ search:
   # Existing autocomplete backends: "360search", "baidu", "bing", "brave", "dbpedia", "duckduckgo", "google",
   # "yandex", "mwmbl", "naver", "seznam", "sogou", "startpage", "swisscows", "quark", "qwant", "wikipedia" -
   # leave blank to turn it off by default.
-  autocomplete: ""
+  autocomplete: "duckduckgo"
   # minimun characters to type before autocompleter starts
   autocomplete_min: 4
   # backend for the favicon near URL in search results.
@@ -2594,41 +2594,41 @@ engines:
     shortcut: wttr
     timeout: 9.0
 
-  - name: braveapi
-    engine: braveapi
-    # read https://docs.searxng.org/dev/engines/online/brave.html
-    api_key: ""
-    inactive: true
+  # - name: braveapi
+  #   engine: braveapi
+  #   # read https://docs.searxng.org/dev/engines/online/brave.html
+  #   api_key: ""
+  #   inactive: true
 
-  - name: brave
-    engine: brave
-    shortcut: br
-    time_range_support: true
-    paging: true
-    categories: [general, web]
-    brave_category: search
-    # brave_spellcheck: true
+  # - name: brave
+  #   engine: brave
+  #   shortcut: br
+  #   time_range_support: true
+  #   paging: true
+  #   categories: [general, web]
+  #   brave_category: search
+  #   # brave_spellcheck: true
 
-  - name: brave.images
-    engine: brave
-    network: brave
-    shortcut: brimg
-    categories: [images, web]
-    brave_category: images
+  # - name: brave.images
+  #   engine: brave
+  #   network: brave
+  #   shortcut: brimg
+  #   categories: [images, web]
+  #   brave_category: images
 
-  - name: brave.videos
-    engine: brave
-    network: brave
-    shortcut: brvid
-    categories: [videos, web]
-    brave_category: videos
+  # - name: brave.videos
+  #   engine: brave
+  #   network: brave
+  #   shortcut: brvid
+  #   categories: [videos, web]
+  #   brave_category: videos
 
-  - name: brave.news
-    engine: brave
-    network: brave
-    shortcut: brnews
-    categories: news
-    brave_category: news
+  # - name: brave.news
+  #   engine: brave
+  #   network: brave
+  #   shortcut: brnews
+  #   categories: news
+  #   brave_category: news
 
   # - name: brave.goggles
   #   engine: brave
