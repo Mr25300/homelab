@@ -1,15 +1,17 @@
-name: openwebui
+name: open-webui
 
 services:
-  openwebui: # Port 8080
+  open-webui: # Port 8080
     image: ghcr.io/open-webui/open-webui:main
     container_name: open-webui
     environment:
-      # OLLAMA_BASE_URL: http://127.0.0.1:11434
       WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY}
       WEBUI_URL: ${WEBUI_URL}
+      # OLLAMA_BASE_URL: http://127.0.0.1:11434
+      OPENAI_API_BASE_URL: "https://openrouter.ai/api/v1"
+      OPENAI_API_KEY: ${OPENROUTER_API_KEY}
     volumes:
-      - /data/storage/openwebui:/app/backend/data
+      - /data/storage/open-webui:/app/backend/data
     networks:
       - gls
     restart: unless-stopped
