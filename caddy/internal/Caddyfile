@@ -59,8 +59,8 @@ audiobookshelf.{$DOMAIN} {
     reverse_proxy audiobookshelf:80
 }
 
-openwebui.{$DOMAIN} {
-    reverse_proxy openwebui:8080
+open-webui.{$DOMAIN} {
+    reverse_proxy open-webui:8080
 }
 
 qbittorrent.{$DOMAIN} {
@@ -92,7 +92,7 @@ frigate.{$DOMAIN} {
 }
 
 home-assistant.{$DOMAIN} {
-    reverse_proxy 172.18.0.1:8123
+    reverse_proxy home-assistant:8123
 }
 
 uptime-kuma.{$DOMAIN} {
