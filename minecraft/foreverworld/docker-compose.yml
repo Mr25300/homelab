@@ -11,7 +11,7 @@ services:
 
       EULA: "TRUE"
       TYPE: "VANILLA"
-      VERSION: "26.3"
+      VERSION: "26.4.1"
       MOTD: "Forever World"
       DIFFICULTY: hard
 
