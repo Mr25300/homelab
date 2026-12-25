@@ -1,0 +1,18 @@
+services:
+  server: # Port 7778
+    image: passivelemon/terraria-docker:terraria-latest
+    container_name: terraria-vanilla-gfb
+    environment:
+      WORLDNAME: "Vanilla Zenith Server"
+      MOTD: "Welcome to the server"
+      PASSWORD: ${PASSWORD}
+      SEED: "get fixed boi"
+      AUTOCREATE: 3
+      DIFFICULTY: 3
+    ports:
+      - "7778:7777"
+    volumes:
+      - /data/storage/terraria/vanilla-gfb:/opt/terraria/config
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
