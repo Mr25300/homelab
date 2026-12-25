@@ -4,11 +4,59 @@ services:
   home-assistant: # Port 8123
     image: ghcr.io/home-assistant/home-assistant:stable
     container_name: home-assistant
-    network_mode: host
     environment:
       TZ: America/Toronto
+    networks:
+      - internal
+      - gls
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /run/dbus:/run/dbus:ro
       - /data/storage/home-assistant:/config
     restart: unless-stopped
+
+  mosquitto: # Port 1883
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto
+    networks:
+      - internal
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped
+
+  frigate:
+    # Port 8971: Authenticated UI and API access (HTTPS)
+    # Port 8554: RTSP feed from go2rtc
+    image: ghcr.io/blakeblackshear/frigate:stable
+    container_name: frigate
+    # privileged: true # This may not be necessary for all setups
+    networks:
+      - internal
+      - gls
+    ports:
+      # - "5000:5000"
+      # - "1984:1984"
+      # - "8554:8554"
+      - "8555:8555" # WebRTC over TCP
+      - "8555:8555/udp" # WebRTC over UDP
+    environment:
+      TZ: "America/Toronto"
+      FRIGATE_RTSP_PASSWORD: ${FRIGATE_RTSP_PASSWORD}
+    shm_size: "290mb" # https://docs.frigate.video/frigate/installation/#calculating-required-shm-size
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /data/storage/frigate:/config
+      # - /data/recordings:/media/frigate
+      - type: tmpfs # 1GB in-memory filesystem for recording segment storage
+        target: /tmp/cache
+        tmpfs:
+          size: 1000000000
+    # devices:
+    #   - /dev/dri/renderD128:/dev/dri/renderD128
+    stop_grace_period: 30s # Allow enough time to shut down the various services
+    restart: unless-stopped
+
+networks:
+  internal:
+  gls:
+    external: true
