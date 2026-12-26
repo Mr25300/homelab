@@ -1,3 +1,4 @@
+- [ ] Add terraria and home assistant/frigate to README
 - [ ] Create script to automatically start a service with global and service specific --env-file flag
 - [ ] Replace hardcoded volume locations with env vars and distinguish between long-term storage path, media storage path, and temporary storage path (for qbittorrent, etc.)
 - [ ] Create script to mass update and start services
