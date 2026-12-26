@@ -27,7 +27,7 @@ services:
       TZ: America/Toronto
     volumes:
       - /data/storage/radarr:/config
-      - /data/storage/media/movies:/movies
+      - /data/media/movies:/movies
       - /data/storage/qbittorrent/completed:/downloads
     restart: unless-stopped
 
@@ -42,7 +42,7 @@ services:
       TZ: America/Toronto
     volumes:
       - /data/storage/sonarr:/config
-      - /data/storage/media/tv:/tv
+      - /data/media/tv:/tv
       - /data/storage/qbittorrent/completed:/downloads
     restart: unless-stopped
 
@@ -57,7 +57,7 @@ services:
       TZ: America/Toronto
     volumes:
       - /data/storage/lidarr:/config
-      - /data/storage/media/music:/music
+      - /data/media/music:/music
       - /data/storage/qbittorrent/completed:/downloads
     restart: unless-stopped
 
@@ -72,7 +72,7 @@ services:
       TZ: America/Toronto
     volumes:
       - /data/storage/chaptarr:/config
-      - /data/storage/media/books:/books
+      - /data/media/books:/books
       - /data/storage/qbittorrent/completed:/downloads
     restart: unless-stopped
 

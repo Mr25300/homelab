@@ -12,8 +12,8 @@ services:
     volumes:
       - /data/storage/audiobookshelf/config:/config
       - /data/storage/audiobookshelf/metadata:/metadata
-      - /data/storage/media/books:/books
-      - /data/storage/media/podcasts:/podcasts
+      - /data/media/books:/books
+      - /data/media/podcasts:/podcasts
     restart: unless-stopped
 
 networks:
