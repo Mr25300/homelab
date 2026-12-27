@@ -1,0 +1,37 @@
+{
+    "tagOwners": {
+        "tag:homelab": ["autogroup:admin"]
+    },
+    "grants": [
+        // SSH
+        {
+            "src": ["autogroup:admin"],
+            "dst": ["tag:homelab"],
+            "ip":  ["tcp:22"],
+        },
+        // DNS
+        {
+            "src": ["autogroup:member"],
+            "dst": ["tag:homelab"],
+            "ip":  ["tcp:53", "udp:53"],
+        },
+        // Reverse Proxy
+        {
+            "src": ["autogroup:member"],
+            "dst": ["tag:homelab"],
+            "ip":  ["tcp:443", "udp:443", "tcp:80", "udp:80"],
+        },
+        // Minecraft
+        {
+            "src": ["autogroup:member", "autogroup:shared"],
+            "dst": ["tag:homelab"],
+            "ip":  ["tcp:25565"],
+        },
+        // Terraria
+        {
+            "src": ["autogroup:member", "autogroup:shared"],
+            "dst": ["tag:homelab"],
+            "ip":  ["tcp:7777", "tcp:7778"],
+        }
+    ]
+}
