@@ -25,7 +25,7 @@ services:
       TOKEN: ${AGENT_TOKEN}
       KEY: ${AGENT_KEY}
       FILESYSTEM: "dm-2__OS"
-      EXTRA_FILESYSTEMS: "home__Home,storage__Storage,backups__Backups"
+      EXTRA_FILESYSTEMS: "home__Home,storage__Storage,media__Media,backups__Backups"
     volumes:
       - /data/storage/beszel/agent-data:/var/lib/beszel-agent
       - beszel-socket:/beszel_socket
@@ -33,6 +33,7 @@ services:
       # Monitor other partitions
       - /home:/extra-filesystems/home__Home:ro
       - /data/storage:/extra-filesystems/storage__Storage:ro
+      - /data/media:/extra-filesystems/media__Media:ro
       - /data/backups:/extra-filesystems/backups__Backups:ro
     devices: # For SMART monitoring
       - /dev/sda:/dev/sda:ro
