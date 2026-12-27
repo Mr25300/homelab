@@ -26,6 +26,8 @@ jobs:
           restore-keys: |
             version-cache.json-
 
+      # TS_OAUTH_ID and TS_AUDIENCE from OIDC trust credential for GitHub repo in Tailscale console
+
       - name: Deploy ACL
         if: github.event_name == 'push'
         id: deploy-acl

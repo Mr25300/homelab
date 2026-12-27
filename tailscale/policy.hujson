@@ -19,7 +19,7 @@
         {
             "src": ["autogroup:member"],
             "dst": ["tag:homelab"],
-            "ip":  ["tcp:443", "udp:443", "tcp:80", "udp:80"],
+            "ip":  ["tcp:443", "tcp:80"],
         },
         // Minecraft
         {
