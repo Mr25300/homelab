@@ -5,10 +5,9 @@ services:
     environment:
       WORLDNAME: "Vanilla Zenith Server"
       MOTD: "Welcome to the server"
-      PASSWORD: ${PASSWORD}
       SEED: "get fixed boi"
       AUTOCREATE: 3
-      DIFFICULTY: 3
+      DIFFICULTY: 2
     ports:
       - "7778:7777"
     volumes:
