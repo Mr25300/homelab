@@ -1,6 +1,22 @@
 name: open-webui
 
 services:
+  ollama: # Port 11434
+    image: ollama/ollama
+    container_name: ollama
+    networks:
+      - internal
+    volumes:
+      - /data/storage/ollama:/root/.ollama
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    restart: unless-stopped
+
   open-webui: # Port 8080
     image: ghcr.io/open-webui/open-webui:main
     container_name: open-webui
@@ -10,12 +26,14 @@ services:
       # OLLAMA_BASE_URL: http://127.0.0.1:11434
       OPENAI_API_BASE_URL: "https://openrouter.ai/api/v1"
       OPENAI_API_KEY: ${OPENROUTER_API_KEY}
+    networks:
+      - internal
+      - gls
     volumes:
       - /data/storage/open-webui:/app/backend/data
-    networks:
-      - gls
     restart: unless-stopped
 
 networks:
+  internal:
   gls:
     external: true
