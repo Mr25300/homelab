@@ -10,6 +10,13 @@ class RateLimiter:
         self._cooldowns = cooldowns
         self._cache = defaultdict(dict)
 
+    def cleanup(self, bucket: str, slug: str) -> None:
+        bucket_cache = self._cache.get(bucket, {})
+        bucket_cache.pop(slug, None)
+
+        if not bucket_cache:
+            self._cache.pop(bucket, None)
+
     def get_cooldown(self, bucket: str) -> float:
         return self._cooldowns.get(bucket, 0.0)
 
@@ -18,11 +25,11 @@ class RateLimiter:
         if last_time is None:
             return
 
-        time_passed = time.monotonic() - last_time
-        time_left = self.get_cooldown(bucket) - time_passed
-
+        time_left = self.get_cooldown(bucket) - time.monotonic() + last_time
         if time_left > 0:
             raise ValueError(f"Rate limit exceeded ({time_left:.2f}s left)")
+
+        self.cleanup(bucket, slug)
 
     def start(self, bucket: str, slug: str) -> None:
         self._cache[bucket][slug] = time.monotonic()
