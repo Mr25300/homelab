@@ -2,6 +2,9 @@ services:
   server: # Port 7777
     image: passivelemon/terraria-docker:tmodloader-latest
     container_name: terraria-infernal-eor
+    labels:
+      terraria.name: "Infernal EoR"
+      terraria.port: 7777
     environment:
       WORLDNAME: "Infernal EoR Server"
       MOTD: "Welcome to the server"
@@ -14,6 +17,4 @@ services:
       - "7777:7777"
     volumes:
       - /data/storage/terraria/infernal-eor:/opt/terraria/config
-    tty: true
-    stdin_open: true
     restart: unless-stopped

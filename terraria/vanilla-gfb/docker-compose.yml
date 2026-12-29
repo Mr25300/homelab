@@ -2,6 +2,9 @@ services:
   server: # Port 7778
     image: passivelemon/terraria-docker:terraria-latest
     container_name: terraria-vanilla-gfb
+    labels:
+      terraria.name: "Vanilla Zenith"
+      terraria.port: 7778
     environment:
       WORLDNAME: "Vanilla Zenith Server"
       MOTD: "Welcome to the server"
@@ -12,6 +15,4 @@ services:
       - "7778:7777"
     volumes:
       - /data/storage/terraria/vanilla-gfb:/opt/terraria/config
-    tty: true
-    stdin_open: true
     restart: unless-stopped
