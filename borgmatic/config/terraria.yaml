@@ -1,0 +1,10 @@
+<<: !include [shared/defaults.yaml, shared/frequent.yaml]
+
+constants:
+  service: terraria
+
+source_directories:
+  - /mnt/source/terraria
+
+exclude_patterns:
+  - /mnt/source/terraria/infernal-eor
