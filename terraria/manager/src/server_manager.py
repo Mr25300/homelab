@@ -7,14 +7,15 @@ from rate_limit import RateLimiter
 
 NAME_LABEL = "terraria.name"
 PORT_LABEL = "terraria.port"
+ACTIVE_SERVER_LIMIT = 1
 STOP_TIMEOUT = 60
 
 server_mod_debounce: set[str] = set()
 rate_limiter = RateLimiter({
     "list": 5.0,
     "status": 5.0,
-    "start": 10.0,
-    "stop": 30.0
+    "start": 15.0,
+    "stop": 45.0
 })
 
 
@@ -55,12 +56,21 @@ def _get_servers() -> dict[str, Server]:
     return servers
 
 
-def _get_server(slug: str) -> Server:
-    servers = _get_servers()
+def _get_server(slug: str, servers: dict[str, Server] | None = None) -> Server:
+    if servers is None:
+        servers = _get_servers()
+
     if slug not in servers:
         raise RuntimeError(f'Server with slug "{slug}" not found')
 
     return servers[slug]
+
+
+def _get_active_server_count(slug: str, servers: dict[str, Server] | None = None) -> int:
+    if servers is None:
+        servers = _get_servers()
+
+    return len([slug for slug in servers if servers[slug].running])
 
 
 def get_server_list() -> dict[str, Server]:
@@ -85,9 +95,14 @@ def start_server(slug: str) -> None:
         server_mod_debounce.add(slug)
         rate_limiter.check("start", slug)
 
+        servers = _get_servers()
         server = _get_server(slug)
         if server.running:
             raise RuntimeError("Server already active")
+
+        active_count = _get_active_server_count(slug, servers)
+        if active_count >= ACTIVE_SERVER_LIMIT:
+            raise RuntimeError(f"Active server limit of {active_count} has been reached")
 
         start_container(server.id)
         rate_limiter.start("stop", slug)
