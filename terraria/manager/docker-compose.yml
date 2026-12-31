@@ -5,9 +5,9 @@ services:
     build: .
     container_name: terraria-bot
     environment:
-      PYTHONUNBUFFERED: 1
-    env_file:
-      - .env
+      BOT_TOKEN: ${BOT_TOKEN}
+      GUILD_ID: ${GUILD_ID}
+      LOCK_DIR: /run/bm-locks
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /run/bm-locks:/run/bm-locks:ro # For backup locks

@@ -2,11 +2,8 @@ import os
 import discord
 from discord import app_commands
 
+from config import GUILD_ID, BOT_TOKEN
 from server_manager import Server, get_server_list, get_server_status, start_server, stop_server
-
-
-GUILD_ID = os.environ.get("GUILD_ID") or ""
-BOT_TOKEN = os.environ.get("BOT_TOKEN") or ""
 
 
 def get_list_embed(servers: dict[str, Server] | None = None, error: str | None = None) -> discord.Embed:
