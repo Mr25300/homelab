@@ -10,4 +10,5 @@ services:
       - .env
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+      - /run/bm-locks:/run/bm-locks:ro # For backup locks
     restart: unless-stopped

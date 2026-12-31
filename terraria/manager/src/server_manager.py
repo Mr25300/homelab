@@ -2,6 +2,7 @@ import re
 from dataclasses import dataclass
 
 from container_client import get_containers, start_container, stop_container
+from lock_handler import is_locked
 from rate_limit import RateLimiter
 
 
@@ -99,6 +100,8 @@ def start_server(slug: str) -> None:
         server = _get_server(slug)
         if server.running:
             raise RuntimeError("Server already active")
+        if is_locked(server.id):
+            raise RuntimeError("Server undergoing backups")
 
         active_count = _get_active_server_count(slug, servers)
         if active_count >= ACTIVE_SERVER_LIMIT:
