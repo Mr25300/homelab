@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from container_client import get_containers, start_container, stop_container
 from lock_handler import is_locked
-from rate_limit import RateLimiter
+from cooldowns import CooldownHandler
 
 
 NAME_LABEL = "terraria.name"
@@ -12,11 +12,11 @@ ACTIVE_SERVER_LIMIT = 1
 STOP_TIMEOUT = 60
 
 server_mod_debounce: set[str] = set()
-rate_limiter = RateLimiter({
+cooldowns = CooldownHandler({
     "list": 5.0,
     "status": 5.0,
-    "start": 15.0,
-    "stop": 45.0
+    "start_after_stop": 15.0,
+    "stop_after_start": 45.0
 })
 
 
@@ -75,26 +75,26 @@ def _get_active_server_count(slug: str, servers: dict[str, Server] | None = None
 
 
 def get_server_list() -> dict[str, Server]:
-    rate_limiter.check("list", "global")
-    rate_limiter.start("list", "global")
+    cooldowns.check("list", "global")
+    cooldowns.start("list", "global")
 
     return _get_servers()
 
 
 def get_server_status(slug: str) -> bool:
-    rate_limiter.check("status", slug)
-    rate_limiter.start("status", slug)
+    cooldowns.check("status", slug)
+    cooldowns.start("status", slug)
 
     return _get_server(slug).running
 
 
 def start_server(slug: str) -> None:
     if slug in server_mod_debounce:
-        raise RuntimeError("Server already starting/stopping, please wait")
+        raise RuntimeError("Server already starting/stopping")
 
     try:
         server_mod_debounce.add(slug)
-        rate_limiter.check("start", slug)
+        cooldowns.check("start_after_stop", slug)
 
         servers = _get_servers()
         server = _get_server(slug)
@@ -108,24 +108,24 @@ def start_server(slug: str) -> None:
             raise RuntimeError(f"Active server limit of {active_count} has been reached")
 
         start_container(server.id)
-        rate_limiter.start("stop", slug)
+        cooldowns.start("stop_after_start", slug)
     finally:
-        server_mod_debounce.remove(slug)
+        server_mod_debounce.discard(slug)
 
 
 def stop_server(slug: str) -> None:
     if slug in server_mod_debounce:
-        raise RuntimeError("Server already stopping")
+        raise RuntimeError("Server already starting/stopping")
 
     try:
         server_mod_debounce.add(slug)
-        rate_limiter.check("stop", slug)
+        cooldowns.check("stop_after_start", slug)
 
         server = _get_server(slug)
         if not server.running:
             raise RuntimeError("Server already inactive")
 
-        stop_container(server.id, stop_timeout=STOP_TIMEOUT)
-        rate_limiter.start("start", slug)
+        stop_container(server.id, STOP_TIMEOUT)
+        cooldowns.start("start_after_stop", slug)
     finally:
-        server_mod_debounce.remove(slug)
+        server_mod_debounce.discard(slug)

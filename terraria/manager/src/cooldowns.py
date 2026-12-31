@@ -2,7 +2,7 @@ from collections import defaultdict
 import time
 
 
-class RateLimiter:
+class CooldownHandler:
     _cooldowns: dict[str, float]
     _cache: dict[str, dict[str, float]]
 
@@ -27,7 +27,7 @@ class RateLimiter:
 
         time_left = self.get_cooldown(bucket) - time.monotonic() + last_time
         if time_left > 0:
-            raise ValueError(f"Rate limit exceeded ({time_left:.2f}s left)")
+            raise ValueError(f"Cooldown active ({time_left:.2f}s left)")
 
         self.cleanup(bucket, slug)
 
