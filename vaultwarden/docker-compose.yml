@@ -4,10 +4,12 @@ services:
     container_name: vaultwarden
     networks:
       - gls
-    environment:
+    environment: # https://github.com/dani-garcia/vaultwarden/blob/main/.env.template
       DOMAIN: ${DOMAIN}
+      ADMIN_TOKEN: ${ADMIN_TOKEN} # Generated from docker exec -it vaultwarden /vaultwarden hash (and typing in plaintext password)
+      SIGNUPS_ALLOWED: false
     volumes:
-      - /data/storage/vaultwarden:/data/
+      - /data/storage/vaultwarden:/data
     restart: unless-stopped
 
 networks:
