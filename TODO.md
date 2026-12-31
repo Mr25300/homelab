@@ -14,3 +14,4 @@
 - [ ] Create script to automatically create .env files after prompting user for info
 - [ ] Fix nextcloud-collabora server errors
 - [ ] Go through ALL TODO comments
+- [ ] Look into Prometheus and Grafana
