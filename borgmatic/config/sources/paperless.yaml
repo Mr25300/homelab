@@ -1,4 +1,4 @@
-https://docs.paperless-ngx.com/administration/
+# https://docs.paperless-ngx.com/administration/
 
 source_directories:
   - /mnt/source/paperless/export
