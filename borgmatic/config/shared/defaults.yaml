@@ -3,18 +3,16 @@
 # TODO: Add default exclude patterns for all services
 # https://manpages.debian.org/testing/borgbackup/borg-patterns.1.en.html
 
+constants:
+  host: sagittarius
+
+archive_name_format: "{host}-{service}-{now:%Y-%m-%d-%H%M%S}"
+match_archives: "sh:{host}-{service}-*"
+
 exclude_caches: true
 
 compression: auto,zstd
 encryption_passphrase: ${BORG_PASSPHRASE}
-
-archive_name_format: "sagittarius-{service}-{now:%Y-%m-%d-%H%M%S}"
-# archive_name_format: "{hostname}-{service}"
-# archive_hostname: sagittarius
-
-repositories:
-  - path: "/mnt/repos/sagittarius-{service}"
-    label: "sagittarius-{service}-local"
 
 retries: 5
 retry_wait: 10

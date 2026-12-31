@@ -1,13 +1,8 @@
-<<: !include [shared/defaults.yaml, shared/heavy.yaml]
+<<: !include
+  - shared/defaults.yaml
+  - shared/keep_heavy.yaml
+  - shared/repo_local.yaml
+  - sources/immich.yaml
 
 constants:
   service: immich
-
-source_directories:
-  # Includes database dumps in /mnt/source/immich/library/backups generated every day at 2 AM
-  - /mnt/source/immich
-
-exclude_patterns:
-  - /mnt/source/immich/postgres
-  - /mnt/source/immich/library/thumbs
-  - /mnt/source/immich/library/encoded-video

@@ -1,10 +1,8 @@
-<<: !include [shared/defaults.yaml, shared/standard.yaml]
+<<: !include
+  - shared/defaults.yaml
+  - shared/keep_standard.yaml
+  - shared/repo_local.yaml
+  - sources/technitium.yaml
 
 constants:
   service: technitium
-
-source_directories:
-  - /mnt/source/technitium
-
-exclude_patterns:
-  - /mnt/source/technitium/logs

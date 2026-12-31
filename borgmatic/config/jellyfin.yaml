@@ -1,13 +1,8 @@
-<<: !include [shared/defaults.yaml, shared/standard.yaml]
+<<: !include
+  - shared/defaults.yaml
+  - shared/keep_standard.yaml
+  - shared/repo_local.yaml
+  - sources/jellyfin.yaml
 
 constants:
   service: jellyfin
-
-source_directories:
-  - /mnt/source/jellyfin
-
-exclude_patterns:
-  - "sh:**/.aspnet"
-  - "sh:**/.cache"
-  - "sh:**/cache"
-  - "sh:**/log"

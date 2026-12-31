@@ -1,0 +1,3 @@
+repositories:
+  - path: "{remote_path}"
+    label: "sagittarius-{service}-remote"

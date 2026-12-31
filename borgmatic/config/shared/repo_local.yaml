@@ -1,0 +1,3 @@
+repositories:
+  - path: "/mnt/repos/sagittarius-{service}"
+    label: "sagittarius-{service}-local"

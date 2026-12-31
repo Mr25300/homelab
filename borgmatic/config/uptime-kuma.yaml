@@ -1,15 +1,8 @@
-<<: !include [shared/defaults.yaml, shared/standard.yaml]
+<<: !include
+  - shared/defaults.yaml
+  - shared/keep_standard.yaml
+  - shared/repo_local.yaml
+  - sources/uptime-kuma.yaml
 
 constants:
   service: uptime-kuma
-
-# TODO: Make container stop during backup
-# TODO: Find out way to make this backup reliable while also pinging uptime kuma
-
-source_directories:
-  - /mnt/source/uptime-kuma
-
-exclude_patterns:
-  - /mnt/source/uptime-kuma/screenshots
-  - "*.db-shm"
-  - "*.db-wal"

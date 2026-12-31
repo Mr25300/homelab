@@ -1,14 +1,8 @@
-<<: !include [shared/defaults.yaml, shared/standard.yaml]
+<<: !include
+  - shared/defaults.yaml
+  - shared/keep_standard.yaml
+  - shared/repo_local.yaml
+  - sources/beszel.yaml
 
 constants:
   service: beszel
-
-# TODO: Make container stop during backup
-
-source_directories:
-  - /mnt/source/beszel
-
-exclude_patterns:
-  - /mnt/source/beszel/data/.notify
-  - "*.db-shm"
-  - "*.db-wal"

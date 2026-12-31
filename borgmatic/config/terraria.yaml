@@ -1,10 +1,10 @@
-<<: !include [shared/defaults.yaml, shared/frequent.yaml]
+<<: !include
+  - shared/defaults.yaml
+  - shared/keep_frequent.yaml
+  - shared/repo_local.yaml
+  - shared/repo_remote.yaml
+  - sources/terraria.yaml
 
 constants:
   service: terraria
-
-source_directories:
-  - /mnt/source/terraria
-
-exclude_patterns:
-  - /mnt/source/terraria/infernal-eor
+  remote_path: ${BORGBASE_GAMES_REPO}
