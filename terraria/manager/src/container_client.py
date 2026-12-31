@@ -20,13 +20,7 @@ class UnixHTTPConnection(HTTPConnection):
         self.sock = sock
 
 
-class DockerError(Exception):
-    def __init__(self, message: str, status: int | None = None, error: str | None = None, user_message: str | None = None):
-        super().__init__(message)
-        self.user_message = user_message or message
-
-
-def docker_request(method: str, path: str) -> tuple[int, str]:
+def _docker_request(method: str, path: str) -> tuple[int, str]:
     conn = UnixHTTPConnection(DOCKER_SOCK)
     try:
         conn.request(method, path)
@@ -43,7 +37,7 @@ def get_containers(filter_labels: list[str] | None = None) -> list[dict]:
         json_filters = {"label": filter_labels}
 
     filters = urllib.parse.quote(json.dumps(json_filters))
-    status, body = docker_request("GET", f"/containers/json?all=1&filters={filters}")
+    status, body = _docker_request("GET", f"/containers/json?all=1&filters={filters}")
     if status != 200:
         raise RuntimeError("Failed to list containers")
 
@@ -51,12 +45,12 @@ def get_containers(filter_labels: list[str] | None = None) -> list[dict]:
 
 
 def start_container(container_id: str) -> None:
-    status, body = docker_request("POST", f"/containers/{container_id}/start")
+    status, body = _docker_request("POST", f"/containers/{container_id}/start")
     if status not in (204, 304):
         raise RuntimeError(f"Failed to start container")
 
 
 def stop_container(container_id: str, stop_timeout: int = 10) -> None:
-    status, body = docker_request("POST", f"/containers/{container_id}/stop?t={stop_timeout}")
+    status, body = _docker_request("POST", f"/containers/{container_id}/stop?t={stop_timeout}")
     if status not in (204, 304, 404):
         raise RuntimeError(f"Failed to stop container")
