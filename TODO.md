@@ -1,4 +1,4 @@
-- [ ] Add terraria and home assistant/frigate to README
+- [ ] Add home assistant/frigate to README
 - [ ] Finish configuring host firewall with UFW
 - [ ] Create script to automatically start a service with global and service specific --env-file flag
 - [ ] Replace hardcoded volume locations with env vars and distinguish between long-term storage path, media storage path, and temporary storage path (for qbittorrent, etc.)

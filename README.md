@@ -1,5 +1,5 @@
 # Overview
-This project is a personal homelab containing detailed configuration files for self-hosting cloud storage, media management, automated backups, privacy-focused routing, game servers and more through Docker Compose.
+This project is a personal homelab containing detailed configuration files and scripts for self-hosting cloud storage, media management, automated backups, privacy-focused routing, game servers and more through Docker Compose.
 
 # Production Setup
 The configuration is lightweight and OS-agnostic, however the homelab's current production setup details are as follows:
@@ -20,14 +20,15 @@ The configuration is lightweight and OS-agnostic, however the homelab's current 
 | Torrenting | Gluetun, qBittorrent | Torrent behind Mullvad VPN using Gluetun to hide IP from peers in torrent swarms | Through Caddy |
 | Media Acquisition | Radarr, Sonarr, Lidarr, Chaptarr, Prowlarr | Automatically index, monitor and download (with a torrenting client) movies, TV, music and books | Through Caddy |
 | Media Playing | Jellyfin, Audiobookshelf | Add media libraries for movies, TV and music in Jellyfin, and for books and podcasts in Audiobookshelf to be played/read with progress tracking and separate user accounts | Through Caddy |
-| Minecraft | playit, mc-router, minecraft-server | Access the server through playit and then route to specific server containers based on address with mc-router | A playit.gg tunnel address |
+| Minecraft | Minecraft Server, mc-router | Access Minecraft servers through mc-router with automatic startup and shutdown | Port 25565 |
+| Terraria | Terraria Server, terraria-bot | Start, stop, and view statuses of Terraria servers through a Discord bot and access them through distinct ports | Port 7777, 7778 |
 
 **Note**: All services in the repository that are not mentioned above are either not fully set up or are no longer used and not yet removed.
 
 # Deployment & Maintenance
 All services are deployed and managed via Docker Compose with a `docker-compose.yml` file.
 
-The environment variables necessary for each service are documented as comments in its `docker-compose.yml` file.
+The environment variables necessary for each service are documented either directly or as comments in its `docker-compose.yml` file.
 
 To update or spin up a service:
 ```bash
