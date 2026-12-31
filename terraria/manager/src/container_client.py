@@ -4,8 +4,7 @@ from http.client import HTTPConnection
 import socket
 import urllib.parse
 
-
-DOCKER_SOCK = os.environ.get("DOCKER_SOCK", "/var/run/docker.sock")
+from config import DOCKER_SOCK
 
 
 class UnixHTTPConnection(HTTPConnection):
