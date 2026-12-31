@@ -1,0 +1,4 @@
+# TODO: Find backup solution that doesn't require stopping the container
+
+source_directories:
+  - /mnt/source/technitium/config

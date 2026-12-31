@@ -1,0 +1,3 @@
+source_directories:
+  # Includes last 3 backups of audiobookshelf (in ./metadata/backups) generated daily at 2 AM (not including media folder)
+  - /mnt/source/audiobookshelf/metadata/backups

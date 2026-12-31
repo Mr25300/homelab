@@ -1,0 +1,12 @@
+source_directories:
+  - /mnt/source/uptime-kuma
+
+commands:
+  - before: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/mod-containers.sh stop uptime-kuma
+  - after: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/mod-containers.sh start uptime-kuma

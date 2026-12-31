@@ -1,0 +1,15 @@
+source_directories:
+  - /mnt/source/terraria/vanilla-gfb
+
+commands:
+  - before: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/alert-games.sh terraria "Shutting down for backups, please wait a few minutes before restarting." terraria-vanilla-gfb
+      - sleep 5
+      - /opt/bm-scripts/lock-containers.sh lock terraria-vanilla-gfb
+      - /opt/bm-scripts/mod-containers.sh stop terraria-vanilla-gfb
+  - after: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/lock-containers.sh unlock terraria-vanilla-gfb

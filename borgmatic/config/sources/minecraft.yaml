@@ -1,0 +1,21 @@
+source_directories:
+  - /mnt/source/minecraft/foreverworld
+  - /mnt/source/minecraft/router
+
+exclude_patterns:
+  - "sh:/mnt/source/minecraft/*/.cache"
+  - "sh:/mnt/source/minecraft/*/crash-reports"
+  - "sh:/mnt/source/minecraft/*/logs"
+  - "sh:/mnt/source/minecraft/*/usercache.json"
+
+commands:
+  - before: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/alert-games.sh minecraft "Shutting down for backups, please wait a few minutes before rejoining." mc-foreverworld
+      - sleep 5
+      - /opt/bm-scripts/mod-containers.sh stop mc-router mc-foreverworld
+  - after: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/mod-containers.sh start mc-router

@@ -1,0 +1,7 @@
+source_directories:
+  # Includes last 3 database dumps in /mnt/source/immich/library/backups generated every day at 2 AM
+  - /mnt/source/immich/library
+
+exclude_patterns:
+  - /mnt/source/immich/library/thumbs
+  - /mnt/source/immich/library/encoded-video

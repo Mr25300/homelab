@@ -1,0 +1,16 @@
+source_directories:
+  - /mnt/source/jellyfin/config
+
+exclude_patterns:
+  - /mnt/source/jellyfin/config/cache
+  - /mnt/source/jellyfin/config/log
+
+commands:
+  - before: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/mod-containers.sh stop jellyfin
+  - after: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/mod-containers.sh start jellyfin

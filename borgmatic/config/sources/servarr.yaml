@@ -1,0 +1,22 @@
+source_directories:
+  - /mnt/source/seerr
+  # All below set to backup daily and retain 3 backups as zip files in ./Backups (Settings > General w/ show advanced)
+  - /mnt/source/radarr/Backups
+  - /mnt/source/sonarr/Backups
+  - /mnt/source/lidarr/Backups
+  - /mnt/source/chaptarr/Backups
+  - /mnt/source/prowlarr/Backups
+
+exclude_patterns:
+  - /mnt/source/seerr/cache
+  - /mnt/source/seerr/logs
+
+commands:
+  - before: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/mod-containers.sh stop seerr
+  - after: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/mod-containers.sh start seerr

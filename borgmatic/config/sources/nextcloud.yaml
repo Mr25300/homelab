@@ -1,0 +1,24 @@
+# https://docs.nextcloud.com/server/stable/admin_manual/maintenance/backup.html
+
+source_directories:
+  - /mnt/source/nextcloud/config
+  - /mnt/source/nextcloud/data
+  - /var/lib/borgmatic/nextcloud_db.sql
+
+exclude_patterns:
+  - /mnt/source/nextcloud/config/log
+  - /mnt/source/nextcloud/data/*.log
+  - "sh:/mnt/source/nextcloud/**/cache"
+
+commands:
+  - before: configuration
+    when: [create]
+    run:
+      - mkdir -p /var/lib/borgmatic
+      - docker exec nextcloud php /app/www/public/occ maintenance:mode --on
+      - docker exec nextcloud-db mariadb-dump --single-transaction nextcloud > /var/lib/borgmatic/nextcloud_db.sql
+  - after: configuration
+    when: [create]
+    run:
+      - rm -f /var/lib/borgmatic/nextcloud_db.sql
+      - docker exec nextcloud /app/www/public/occ maintenance:mode --off

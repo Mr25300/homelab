@@ -1,0 +1,15 @@
+source_directories:
+  - /mnt/source/open-webui
+
+exclude_patterns:
+  - /mnt/source/open-webui/cache
+
+commands:
+  - before: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/mod-containers.sh stop open-webui
+  - after: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/mod-containers.sh start open-webui

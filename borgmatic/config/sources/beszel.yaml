@@ -1,0 +1,12 @@
+source_directories:
+  - /mnt/source/beszel/data
+
+commands:
+  - before: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/mod-containers.sh stop beszel
+  - after: configuration
+    when: [create]
+    run:
+      - /opt/bm-scripts/mod-containers.sh start beszel
