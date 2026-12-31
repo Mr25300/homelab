@@ -1,6 +1,8 @@
+name: borgmatic
+
 services:
   borgmatic:
-    # Initialize with: docker exec borgmatic borgmatic init
+    # Initialize with: docker exec borgmatic borgmatic init --encryption=repokey-blake2
     image: ghcr.io/borgmatic-collective/borgmatic:latest
     container_name: borgmatic # hostname same as container_name
     environment:
@@ -8,21 +10,23 @@ services:
       CRON: 0 3 * * *
       BORG_PASSPHRASE: ${BORG_PASSPHRASE}
 
-      BORGBASE_NEXTCLOUD_REPO: ${BORGBASE_NEXTCLOUD_REPO}
-      BORGBASE_MINECRAFT_REPO: ${BORGBASE_MINECRAFT_REPO}
-
-      NEXTCLOUD_DB_PASSWORD: ${NEXTCLOUD_DB_PASSWORD}
-      PAPERLESS_DB_PASSWORD: ${PAPERLESS_DB_PASSWORD}
+      BORGBASE_CORE_REPO: ${BORGBASE_CORE_REPO}
+      BORGBASE_GAMES_REPO: ${BORGBASE_GAMES_REPO}
 
       DOCKERCLI: true
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./config:/etc/borgmatic.d:ro
-      - borg-ssh:/root/.ssh # Requires creating keys inside docker container shell (must have default name id_ed25519 to ensure it is detected without an ssh config)
+      # Requires creating keys inside docker container shell (must have default name id_ed25519 to ensure detection without ssh config)
+      - borg-ssh:/root/.ssh 
       - /data/storage:/mnt/source:ro
       - /data/backups/borg:/mnt/repos
       - borg-cache:/root/.cache/borg
       - borg-state:/root/.local/state/borgmatic
+
+      # Scripts and functionality
+      - ./scripts:/opt/bm-scripts:ro
+      - /run/bm-locks:/run/bm-locks
     restart: unless-stopped
     stop_grace_period: 10m
 
