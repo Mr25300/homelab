@@ -3,7 +3,8 @@
 source_directories:
   - /mnt/source/nextcloud/config
   - /mnt/source/nextcloud/data
-  - /var/lib/borgmatic/nextcloud_db.sql
+  - /mnt/source/nextcloud/.env
+  - /var/lib/borgmatic/nextcloud-db.sql
 
 exclude_patterns:
   - /mnt/source/nextcloud/config/log
@@ -14,11 +15,16 @@ commands:
   - before: configuration
     when: [create]
     run:
+      - /opt/bm-scripts/check-containers.sh running nextcloud && docker exec nextcloud php /app/www/public/occ maintenance:mode --on || true
       - mkdir -p /var/lib/borgmatic
-      - docker exec nextcloud php /app/www/public/occ maintenance:mode --on
-      - docker exec nextcloud-db mariadb-dump --single-transaction nextcloud > /var/lib/borgmatic/nextcloud_db.sql
+      - docker exec nextcloud-db mariadb-dump --single-transaction nextcloud > /var/lib/borgmatic/nextcloud-db.sql
   - after: configuration
     when: [create]
     run:
-      - rm -f /var/lib/borgmatic/nextcloud_db.sql
-      - docker exec nextcloud /app/www/public/occ maintenance:mode --off
+      - rm -f /var/lib/borgmatic/nextcloud-db.sql
+      - /opt/bm-scripts/check-containers.sh running nextcloud && docker exec nextcloud php /app/www/public/occ maintenance:mode --off || true
+
+# Restore with:
+# docker exec nextcloud-db mariadb -e "DROP DATABASE nextcloud" # If existing
+# docker exec nextcloud-db mariadb -e "CREATE DATABASE nextcloud"
+# docker exec -i nextcloud-db mariadb nextcloud < /path/to/nextcloud-db.sql
