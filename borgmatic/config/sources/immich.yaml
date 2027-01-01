@@ -22,5 +22,5 @@ commands:
       - /opt/bm-scripts/mod-containers.sh start immich
 
 # Restore with:
-# sed "s/SELECT pg_catalog.set_config('search_path', '', false);/SELECT pg_catalog.set_config('search_path', 'public, pg_catalog', true);/g" /path/to/immich-db.sql \
-#   | docker exec -i immich-postgres psql --dbname=immich --username=postgres --single-transaction --set ON_ERROR_STOP=on
+# sed "s/SELECT pg_catalog.set_config('search_path', '', false);/SELECT pg_catalog.set_config('search_path', 'public, pg_catalog', true);/g" /path/to/immich-db.sql | docker exec -i immich-postgres psql --dbname=immich --username=postgres --single-transaction --set ON_ERROR_STOP=on
+# NOTE: Should start the database by itself first, run the above command, then start immich and ensure .../encoded-video/.immich and .../thumbs/.immich exist (with touch)
