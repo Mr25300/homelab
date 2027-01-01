@@ -10,15 +10,18 @@ services:
     env_file:
       - /data/storage/immich/.env
     environment:
-      # DB_USERNAME: in env_file
-      # DB_PASSWORD: in env_file
-      # DB_DATABASE_NAME: in env_file
-
-      # DB_HOSTNAME: defaults to "database" (matches service name)
-      # REDIS_HOSTNAME: defaults to "redis" (matches service name)
-
       TZ: America/Toronto
       CPU_CORES: 4
+
+      IMMICH_CONFIG_BACKUP_DATABASE_ENABLED: false # TODO: Double check this
+      IMMICH_CONFIG_MACHINE_LEARNING_URLS: "http://machine-learning:3003"
+
+      REDIS_HOSTNAME: redis
+
+      DB_HOSTNAME: database
+      DB_DATABASE_NAME: immich
+      DB_USERNAME: postgres
+      # DB_PASSWORD: in env_file
     volumes:
       - /data/storage/immich/library:/data
       - /etc/localtime:/etc/localtime:ro
@@ -62,11 +65,11 @@ services:
     env_file:
       - /data/storage/immich/.env
     environment:
-      # POSTGRES_USER: postgres
+      POSTGRES_DB: immich
+      POSTGRES_USER: postgres
       # POSTGRES_PASSWORD: in env_file
-      # POSTGRES_DB: immich
       POSTGRES_INITDB_ARGS: "--data-checksums"
-      DB_STORAGE_TYPE: "HDD" # Required if database isn't stored on SSD
+      DB_STORAGE_TYPE: HDD
     volumes:
       - /data/storage/immich/postgres:/var/lib/postgresql/data
     shm_size: 128mb
