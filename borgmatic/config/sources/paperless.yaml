@@ -2,6 +2,7 @@
 
 source_directories:
   - /mnt/source/paperless/export
+  - /mnt/source/paperless/.env
 
 commands:
   - before: configuration
