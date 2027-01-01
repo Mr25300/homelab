@@ -1,0 +1,1 @@
+- Uploading multiple iCloud zip files at once with immich-go to immich messes up metadata; they should be uploaded one at a time
