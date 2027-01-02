@@ -2,11 +2,14 @@ name: immich
 
 services:
   immich: # Port 2283
-    image: ghcr.io/immich-app/immich-server:v3 # Or "latest"
+    image: ghcr.io/immich-app/immich-server:v4
     container_name: immich
     # extends:
     #   file: hwaccel.transcoding.yml
     #   service: cpu # set to one of [nvenc, quicksync, rkmpp, vaapi, vaapi-wsl] for accelerated transcoding
+    depends_on:
+      - redis
+      - database
     env_file:
       - /data/storage/immich/.env
     environment:
@@ -14,6 +17,7 @@ services:
       CPU_CORES: 4
 
       IMMICH_CONFIG_BACKUP_DATABASE_ENABLED: false # TODO: Double check this
+      IMMICH_CONFIG_NIGHTLY_TASKS_START_TIME: "02:00"
       IMMICH_CONFIG_MACHINE_LEARNING_URLS: "http://machine-learning:3003"
 
       REDIS_HOSTNAME: redis
@@ -24,22 +28,20 @@ services:
       # DB_PASSWORD: in env_file
     volumes:
       - /data/storage/immich/library:/data
+      - cache:/cache
       - /etc/localtime:/etc/localtime:ro
     networks:
       - internal
       - proxy
       - gls
     restart: unless-stopped
-    depends_on:
-      - redis
-      - database
     healthcheck:
       disable: false
 
   machine-learning: # Port 3003
     # For hardware acceleration, add one of -[armnn, cuda, rocm, openvino, rknn] to the image tag.
     # Example tag: ${IMMICH_VERSION:-release}-cuda
-    image: ghcr.io/immich-app/immich-machine-learning:v3
+    image: ghcr.io/immich-app/immich-machine-learning:v4
     container_name: immich-machine-learning
     # extends: # uncomment this section for hardware acceleration - see https://docs.immich.app/features/ml-hardware-acceleration
     #   file: hwaccel.ml.yml
@@ -51,7 +53,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: docker.io/valkey/valkey:9@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd
+    image: docker.io/valkey/valkey:9@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
     container_name: immich-redis
     networks:
       - internal
@@ -60,7 +62,7 @@ services:
       test: redis-cli ping || exit 1
 
   database:
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
     container_name: immich-postgres
     env_file:
       - /data/storage/immich/.env
@@ -94,6 +96,7 @@ services:
     restart: unless-stopped
 
 volumes:
+  cache:
   model-cache:
 
 networks:
